@@ -101,21 +101,20 @@ gerbafrika
 В этой задаче можно сделать словарь, в котором ключем будет словарное слово , а значением — заменяемое слово. В цикле for разбиваем заданное слово на две части всеми способами и проверяем, есть ли они в словаре в виде ключей.
 
 ```
-word = input().strip()
+a = input().strip()
 n = int(input())
 
 d = {}
-for _ in range(n):
-    key = input().strip()
-    value = input().strip()
-    d[key] = value
+for i in range(n):
+    k = input().strip()
+    v = input().strip()
+    d[k] = v
 
-# Перебираем все возможные разбиения слова на две части
-for i in range(1, len(word)):
-    left = word[:i]
-    right = word[i:]
-    if left in d and right in d:
-        print(d[left] + d[right])
+for i in range(1, len(a)):
+    l = a[:i]
+    r = a[i:]
+    if l in d and r in d:
+        print(d[l] + d[r])
         break
 ```
 
@@ -145,15 +144,10 @@ for i in range(1, len(word)):
 
 ```
 n, m = map(int, input().split())
+a = [list(map(int, input().split())) for i in range(n)]
 
-# Считываем матрицу
-matrix = [list(map(int, input().split())) for _ in range(n)]
-
-# Транспонируем: новый элемент b[i][j] = a[j][i]
-# Размер результата: m строк, n столбцов
 for j in range(m):
-    row = [matrix[i][j] for i in range(n)]
-    print(' '.join(map(str, row)))
+    print(' '.join(str(a[i][j]) for i in range(n)))
 ```
 
 # Задание 5
@@ -180,33 +174,26 @@ import math
 w, h, s = map(int, input().split())
 n = int(input())
 
-trees = []
-for _ in range(n):
+t = []
+for i in range(n):
     x, y = map(int, input().split())
-    band = x // s  # номер полосы
-    trees.append((band, x, y))
+    b = x // s
+    t.append((b, x, y))
 
-# Сортируем деревья в порядке обхода дроном:
-# 1. По номеру полосы (возрастание)
-# 2. Внутри полосы:
-#    - если полоса чётная: по y возрастание
-#    - если полоса нечётная: по y убывание
-# 3. При равных y: по x возрастание (независимо от чётности)
-def sort_key(t):
-    band, x, y = t
-    if band % 2 == 0:
-        return (band, y, x)
+def sortr(t):
+    b, x, y = t
+    if b % 2 == 0:
+        return (b, y, x)
     else:
-        return (band, -y, x)
+        return (b, -y, x)
 
-trees.sort(key=sort_key)
+t.sort(key=sortr)
 
-# Вычисляем суммарное расстояние между последовательными деревьями
-total = 0.0
+c = 0.0
 for i in range(1, n):
-    x1, y1 = trees[i-1][1], trees[i-1][2]
-    x2, y2 = trees[i][1], trees[i][2]
-    total += math.hypot(x2 - x1, y2 - y1)
+    x1, y1 = t[i-1][1], t[i-1][2]
+    x2, y2 = t[i][1], t[i][2]
+    c += math.hypot(x2 - x1, y2 - y1)
 
-print(f"{total:.10f}")
+print(f"{c:.10f}")
 ```
