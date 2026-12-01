@@ -465,9 +465,59 @@ int main() {
     return 0;
 }
 ```
-* вызовет ошибку переполнения, потому что в функции размер от 1мб - 8мб а массив занимает 381мб
+
+<img width="388" height="76" alt="image" src="https://github.com/user-attachments/assets/05ba0e13-6119-441a-a721-03c8027b1b79" />
+
+
+* вызовет ошибку переполнения, потому что достиг лимита в функции
+```
+#include <iostream>
+
+int x[100010001];
+
+int foo() {
+    return x[100010000];
+}
+int main() {
+    std::cout << foo();
+    return 0;
+}
+```
+
+<img width="385" height="120" alt="image" src="https://github.com/user-attachments/assets/47eeb13c-9aa8-4258-9781-654cdcdbea4b" />
+
 * масив станет глобальной переменной и обнуляются и переполнения не будет
+```
+#include <iostream>
+
+int foo() {
+    static int x[100010001];
+    return x[100010000];
+}
+int main() {
+    std::cout << foo();
+    return 0;
+}
+```
+
+<img width="424" height="135" alt="image" src="https://github.com/user-attachments/assets/8eba6fb9-46f9-4776-9fa2-8a534ee66d56" />
+
 * масив станет статической переменной и обнуляются и переполнения не будет
+```
+
+#include <iostream>
+
+int foo() {
+    int* x = new int[100010001];
+    return x[100010000];
+}
+int main() {
+    std::cout << foo();
+    return 0;
+}
+```
+<img width="383" height="122" alt="image" src="https://github.com/user-attachments/assets/a2a142b6-0c3d-436c-9d3b-fee35c885783" />
+
 * программа не упадет если в компьютере есть достаточно памяти
 ### Задание 6 **(3)**
 
