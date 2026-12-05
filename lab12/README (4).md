@@ -9,7 +9,7 @@
 конструктор. Найдите размер одного объекта этого класса с
 использованием* **sizeof**.
 
-```cpp
+```
 class box{
 private:
 	double length;
@@ -22,7 +22,7 @@ public:
 };
 ```
 
-```cpp
+```
 #include <iostream>
 #include "box.hpp"
 
@@ -33,7 +33,7 @@ int main(){
 }
 ```
 
-![alt text](01/image.png)
+
 
 3 поля данных lenght, width, height по 8 байт
 
@@ -44,7 +44,7 @@ int main(){
 работу методов. Проверьте, изменился ли размер одного объекта этого
 класса. Объясните результат*
 
-```cpp
+```
 class box{
 private:
 	double length;
@@ -64,7 +64,7 @@ public:
 };
 ```
 
-```cpp
+```
 #include <iostream>
 #include "box.hpp"
 
@@ -76,7 +76,6 @@ int main(){
 }
 ```
 
-![alt text](02/image.png)
 
 Методы класса не находятся внутри каждого объекта
 
@@ -87,7 +86,7 @@ int main(){
 оба объекта. Не забывайте, что объекты созданные в куче следует
 освобождать.*
 
-```cpp
+```
 class box{
 private:
 	double length;
@@ -107,7 +106,7 @@ public:
 };
 ```
 
-```cpp
+```
 #include <iostream>
 #include "box.hpp"
 
@@ -128,8 +127,6 @@ int main() {
     return 0;
 }
 ```
-
-![alt text](03/image.png)
 
 *В отсчёт запишите отличия программы на с++ от аналогичной на java*
 1) В java не надо удалять объекты там всё автоматически
@@ -176,7 +173,7 @@ private :
 
 *Напишите программу для проверки работы методов.*
 
-```py
+```
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -191,10 +188,6 @@ b = Point(5, 6)
 print('A =', a)
 print('B =', b)
 ```
-
-![alt text](07/image.png)
-
-![alt text](07/1.png)
 
 1) Все методы имеют параментр self в котором хранятся все поля и ссылка на класс
 2) Сам объект полностью создаётся в конструкторе, объект является словарём из полей
@@ -212,7 +205,7 @@ print('B =', b)
 
 *Напишите программу для проверки работы методов.*
 
-```py
+```
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -243,8 +236,6 @@ x = Rectangle(Point(10, 0), Point(0, 8))
 print(x)
 
 ```
-
-![alt text](08/image.png)
 
 ### Задание 9 **(2)**
 
