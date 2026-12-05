@@ -33,7 +33,7 @@ int main(){
 }
 ```
 
-
+<img width="490" height="140" alt="image" src="https://github.com/user-attachments/assets/bf5912ad-4b83-4a82-b280-36ab77cb2750" />
 
 3 поля данных lenght, width, height по 8 байт
 
@@ -75,6 +75,8 @@ int main(){
    return 0; 
 }
 ```
+
+<img width="425" height="158" alt="image" src="https://github.com/user-attachments/assets/b4734a19-a67e-43ff-b411-beb5a53768e9" />
 
 
 Методы класса не находятся внутри каждого объекта
@@ -127,6 +129,8 @@ int main() {
     return 0;
 }
 ```
+
+<img width="394" height="120" alt="image" src="https://github.com/user-attachments/assets/932f88bf-8eee-40c0-a66c-a86d9f0c1128" />
 
 *В отсчёт запишите отличия программы на с++ от аналогичной на java*
 1) В java не надо удалять объекты там всё автоматически
@@ -189,6 +193,9 @@ print('A =', a)
 print('B =', b)
 ```
 
+<img width="389" height="124" alt="image" src="https://github.com/user-attachments/assets/37c845d5-298e-440a-88ff-492da349f60b" />
+
+
 1) Все методы имеют параментр self в котором хранятся все поля и ссылка на класс
 2) Сам объект полностью создаётся в конструкторе, объект является словарём из полей
 3) Методы с двойным подчеркиванием
@@ -236,6 +243,9 @@ x = Rectangle(Point(10, 0), Point(0, 8))
 print(x)
 
 ```
+
+<img width="302" height="179" alt="image" src="https://github.com/user-attachments/assets/c825a39f-d086-4b8a-b0dc-98f269063620" />
+
 
 ### Задание 9 **(2)**
 
