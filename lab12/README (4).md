@@ -144,11 +144,121 @@ int main() {
 куче, в статической памяти и на стеке. Выведите адреса полей.
 Объясните результат.*
 
+```
+#ifndef BOX_HPP
+#define BOX_HPP
+
+class box {
+private:
+    double length;
+    double width;
+    double height;
+
+    static int statc;         
+
+public:
+    box(double l = 0, double w = 0, double h = 0);
+
+    void adres(const char* name) const;
+
+};
+
+#endif 
+```
+```
+#include "box.hpp"
+#include <iostream>
+
+int box::statc = 0;
+
+box::box(double l, double w, double h)
+    : length(l), width(w), height(h) {
+    ++statc;
+}
+
+void box::adres(const char* name) const {
+    std::cout << "object " << name << "\n";
+    std::cout << "  &length = " << &length << "\n";
+    std::cout << "  &width  = " << &width  << "\n";
+    std::cout << "  &height = " << &height << "\n";
+    std::cout << "  &statc = " << &statc << "\n";
+}
+```
+```
+#include "box.hpp"
+#include <iostream>
+
+int main() {
+    static box s(1, 2, 3);
+    s.adres("static");
+
+    box st(4, 5, 6);
+    st.adres("stack");
+
+    box* h = new box(7, 8, 9);
+    h->adres("heap");
+    delete h;
+
+    return 0;
+}
+```
+<img width="544" height="438" alt="image" src="https://github.com/user-attachments/assets/18123e93-6246-4d64-b244-8794ef875b95" />
+
+* программа выводит адреса полей
+* 3 адреса length, width, height они енстатичны поэтомя в каждом классе создается свой обьект
+* 4 элемент евляется статичным поэтому остается неизменным
+
 ### Задание 5 **(2)**
 
 *Напишите программу, которая продемонстрирует разницу между
 присваиванием* ```x=y``` *и* ```*x=*y```.
+```
+#include <iostream>
 
+int main() {
+    int a = 10;
+    int b = 20;
+
+    std::cout << "x=y \n";
+
+    int* x = &a;  
+    int* y = &b;
+
+    std::cout << "x: " << x << ", *x = " << *x << "\n";
+    std::cout << "y: " << y << ", *y = " << *y << "\n";
+
+    x = y; 
+    std::cout << "posle" << "\n";
+    std::cout << "x: " << x << ", *x = " << *x << "\n";
+    std::cout << "y: " << y << ", *y = " << *y << "\n";
+    std::cout << "a: " << a << "\n";
+    std::cout << "b: " << b << "\n";
+
+    std::cout << "*p=*q \n";
+
+    int c = 100;
+    int d = 200;
+
+    int* p = &c;
+    int* q = &d;
+
+    std::cout << "p: " << x << ", *p = " << *p << "\n";
+    std::cout << "q: " << q << ", *q = " << *q << "\n";;
+
+    *p = *q;
+    std::cout << "posle" << "\n";
+    std::cout << "p: " << p << ", *p = " << *p << "\n";
+    std::cout << "q: " << q << ", *q = " << *q << "\n";
+    std::cout << "c: " << c << "\n";
+    std::cout << "d: " << d << "\n";
+
+    return 0;
+}
+```
+
+<img width="478" height="484" alt="image" src="https://github.com/user-attachments/assets/2fc8d178-e417-40ff-89f1-aea20cccabcd" />
+
+# скарее всего надо разделить на 3 файла
 
 ### Задание 6 **(3)**
 
@@ -167,6 +277,70 @@ private :
 * *работала инициализация* ```rational r = 3;```
 * *работала инициализация* ```rational r(-2, 3);```
 * *работала инициализация* ```rational t = r;```
+
+```
+#ifndef RATIONAL_HPP
+#define RATIONAL_HPP
+
+class rational {
+private:
+    long long nom;
+    unsigned long long denom;
+
+public:
+    rational();                                   
+    rational(long long value);                    
+    rational(long long n, unsigned long long d);  
+    rational(const rational& other);              
+
+    void print() const;                           
+};
+
+#endif
+```
+```
+#include "rational.hpp"
+#include <iostream>
+
+rational::rational() : nom(0), denom(1) {}
+
+rational::rational(long long value) : nom(value), denom(1) {}
+
+rational::rational(long long n, unsigned long long d) : nom(n), denom(d) {
+    if (denom == 0) {   
+        nom = 0;
+        denom = 1;
+    }
+}
+
+rational::rational(const rational& other)
+    : nom(other.nom), denom(other.denom) {}
+
+void rational::print() const {
+    std::cout << nom << "/" << denom << "\n";
+}
+```
+```
+#include "rational.hpp"
+#include <iostream>
+
+int main() {
+    rational a;              
+    rational r = 3;          
+    rational s(-2, 3);      
+    rational t = s;          
+
+    std::cout << "a = "; a.print();
+    std::cout << "r = "; r.print();
+    std::cout << "s = "; s.print();
+    std::cout << "t = "; t.print();
+
+    return 0;
+}
+```
+<img width="582" height="236" alt="image" src="https://github.com/user-attachments/assets/b1233c91-334d-4dcc-b72a-b98feec3b5e0" />
+
+## переделать nom denom
 
 ### Задание 7 **(2)**
 
@@ -255,6 +429,51 @@ print(x)
 
 *Проверьте работоспособность функции.*
 
+```
+#ifndef BOX_HPP
+#define BOX_HPP
+
+class box {
+private:
+    double length;
+    double width;
+    double height;
+
+public:
+    box(double l = 0, double w = 0, double h = 0);
+    
+    double area() const; 
+};
+
+#endif
+```
+```
+#include "box.hpp"
+
+box::box(double l, double w, double h) 
+    : length(l), width(w), height(h) {}
+
+double box::area() const {
+    return length * width;
+}
+```
+```
+#include "box.hpp"
+#include <iostream>
+
+int main() {
+    box myBox(10.0, 5.0, 2.0);
+
+    std::cout << "area pryamoygl: " << myBox.area() << "\n";
+
+    return 0;
+}
+```
+
+<img width="535" height="176" alt="image" src="https://github.com/user-attachments/assets/e95ae22e-6a04-4883-9913-68175e65ac96" />
+
+## сделать на питоне
+
 ### Задание 10 **(2)**
 
 *Добавьте в программу класс* **Segment** *с двумя полями типа*
@@ -269,7 +488,62 @@ print(x)
 на* **Segment**.
 
 *Проверьте работу методов до и после изменения типа.*
+```
+import math
 
+class Point:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+class Segment:
+    def __init__(self, p1: Point, p2: Point):
+        self.p1 = p1
+        self.p2 = p2
+
+    def __str__(self):
+        return f"Segment[{self.p1} -> {self.p2}]"
+
+    def length(self):
+        dx = self.p2.x - self.p1.x
+        dy = self.p2.y - self.p1.y
+        return math.sqrt(dx**2 + dy**2)
+
+
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def __str__(self):
+        return f"Rectangle[{self.width}x{self.height}]"
+
+    def area(self):
+        return self.width * self.height
+
+
+print("--- 1. Проверка Segment ---")
+a = Point(0, 0)
+b = Point(3, 4)
+seg = Segment(a, b)
+print(f"Объект: {seg}")
+print(f"Длина:  {seg.length()}")  # Будет 5.0
+
+
+print("\n--- 2. Смена типа ---")
+
+obj = Rectangle(10, 5)
+print(f"До смены типа:    {obj}")
+
+obj = Segment(Point(1, 1), Point(4, 5))
+print(f"После смены типа: {obj}")
+print(f"Новая длина:      {obj.length()}")
+```
+
+<img width="462" height="267" alt="image" src="https://github.com/user-attachments/assets/8a9e2a0b-7744-4409-b1ce-10ea599ccc3e" />
 
 ## Дополнительные задания
 
