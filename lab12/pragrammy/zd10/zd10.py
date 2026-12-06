@@ -39,8 +39,7 @@ a = Point(0, 0)
 b = Point(3, 4)
 seg = Segment(a, b)
 print(f"Объект: {seg}")
-print(f"Длина:  {seg.length()}")  # Будет 5.0
-
+print(f"Длина:  {seg.length()}")
 
 print("\n--- 2. Смена типа ---")
 
@@ -49,4 +48,4 @@ print(f"До смены типа:    {obj}")
 
 obj = Segment(Point(1, 1), Point(4, 5))
 print(f"После смены типа: {obj}")
-print(f"Новая длина:      {obj.length()}")  # Будет 5.0
+print(f"Новая длина:      {obj.length()}")
