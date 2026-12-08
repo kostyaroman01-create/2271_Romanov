@@ -205,7 +205,7 @@ int main() {
 <img width="544" height="438" alt="image" src="https://github.com/user-attachments/assets/18123e93-6246-4d64-b244-8794ef875b95" />
 
 * программа выводит адреса полей
-* 3 адреса length, width, height они енстатичны поэтомя в каждом классе создается свой обьект
+* 3 адреса length, width, height они нестатичны поэтому в каждом классе создается свой обьект
 * 4 элемент евляется статичным поэтому остается неизменным
 
 ### Задание 5 **(2)**
@@ -213,9 +213,20 @@ int main() {
 *Напишите программу, которая продемонстрирует разницу между
 присваиванием* ```x=y``` *и* ```*x=*y```.
 ```
-#include <iostream>
+#ifndef DEMO_HPP
+#define DEMO_HPP
 
-int main() {
+void xy();
+
+void pq();
+
+#endif
+```
+```
+#include <iostream>
+#include "xy.hpp"
+
+void xy() {
     int a = 10;
     int b = 20;
 
@@ -228,37 +239,48 @@ int main() {
     std::cout << "y: " << y << ", *y = " << *y << "\n";
 
     x = y; 
-    std::cout << "posle" << "\n";
+    
+    std::cout << "posle \n";
     std::cout << "x: " << x << ", *x = " << *x << "\n";
     std::cout << "y: " << y << ", *y = " << *y << "\n";
     std::cout << "a: " << a << "\n";
-    std::cout << "b: " << b << "\n";
+    std::cout << "b: " << b << "\n\n";
+}
 
-    std::cout << "*p=*q \n";
-
+void pq() {
     int c = 100;
     int d = 200;
+
+    std::cout << "*p=*q \n";
 
     int* p = &c;
     int* q = &d;
 
-    std::cout << "p: " << x << ", *p = " << *p << "\n";
-    std::cout << "q: " << q << ", *q = " << *q << "\n";;
+    std::cout << "p: " << p << ", *p = " << *p << "\n";
+    std::cout << "q: " << q << ", *q = " << *q << "\n";
 
     *p = *q;
-    std::cout << "posle" << "\n";
+    
+    std::cout << "posle \n";
     std::cout << "p: " << p << ", *p = " << *p << "\n";
     std::cout << "q: " << q << ", *q = " << *q << "\n";
     std::cout << "c: " << c << "\n";
     std::cout << "d: " << d << "\n";
+}
+```
+```
+#include <iostream>
+#include "xy.hpp"
+
+int main() {
+    xy();
+    pq();
 
     return 0;
 }
 ```
 
 <img width="478" height="484" alt="image" src="https://github.com/user-attachments/assets/2fc8d178-e417-40ff-89f1-aea20cccabcd" />
-
-# скарее всего надо разделить на 3 файла
 
 ### Задание 6 **(3)**
 
@@ -284,8 +306,8 @@ private :
 
 class rational {
 private:
-    long long nom;
-    unsigned long long denom;
+    long long chislit;
+    unsigned long long znamen;
 
 public:
     rational();                                   
@@ -302,22 +324,22 @@ public:
 #include "rational.hpp"
 #include <iostream>
 
-rational::rational() : nom(0), denom(1) {}
+rational::rational() : chislit(0), znamen(1) {}
 
-rational::rational(long long value) : nom(value), denom(1) {}
+rational::rational(long long value) : chislit(value), znamen(1) {}
 
-rational::rational(long long n, unsigned long long d) : nom(n), denom(d) {
-    if (denom == 0) {   
-        nom = 0;
-        denom = 1;
+rational::rational(long long n, unsigned long long d) : chislit(n), znamen(d) {
+    if (znamen == 0) {   
+        chislit = 0;
+        znamen = 1;
     }
 }
 
 rational::rational(const rational& other)
-    : nom(other.nom), denom(other.denom) {}
+    : chislit(other.nom), znamen(other.denom) {}
 
 void rational::print() const {
-    std::cout << nom << "/" << denom << "\n";
+    std::cout << chislit << "/" << znamen << "\n";
 }
 ```
 ```
@@ -339,8 +361,6 @@ int main() {
 }
 ```
 <img width="582" height="236" alt="image" src="https://github.com/user-attachments/assets/b1233c91-334d-4dcc-b72a-b98feec3b5e0" />
-
-## переделать nom denom
 
 ### Задание 7 **(2)**
 
@@ -430,49 +450,50 @@ print(x)
 *Проверьте работоспособность функции.*
 
 ```
-#ifndef BOX_HPP
-#define BOX_HPP
+import types
 
-class box {
-private:
-    double length;
-    double width;
-    double height;
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 
-public:
-    box(double l = 0, double w = 0, double h = 0);
-    
-    double area() const; 
-};
+    def __str__(self):
+        return '(' + str(self.x) + ';' + str(self.y) + ')'
 
-#endif
+
+class Rectangle:
+    def __init__(self, tl, rd):
+        self.topleft = tl      
+        self.rightdown = rd    
+
+    def __str__(self):
+        return '|' + str(self.topleft) + '-' + str(self.rightdown) + '|'
+
+
+a = Point(10, -3)
+b = Point(5, 6)
+print(a.__dict__)
+print(b.__dict__)
+print(a.__class__)
+print(b.__class__)
+print('A =', a)
+print('B =', b)
+x = Rectangle(Point(10, 0), Point(0, 8))
+print(x)
+
+def rectangle_area(rect):
+    width = abs(rect.topleft.x - rect.rightdown.x)
+    height = abs(rect.topleft.y - rect.rightdown.y)
+    return width * height
+
+x = Rectangle(Point(10, 0), Point(0, 8))
+x.area = types.MethodType(rectangle_area, x)
+
+print("Площадь прямоугольника x:", x.area())
 ```
-```
-#include "box.hpp"
 
-box::box(double l, double w, double h) 
-    : length(l), width(w), height(h) {}
+<img width="353" height="223" alt="image" src="https://github.com/user-attachments/assets/c16f8172-1c09-479a-bd76-a61f7c494c0e" />
 
-double box::area() const {
-    return length * width;
-}
-```
-```
-#include "box.hpp"
-#include <iostream>
-
-int main() {
-    box myBox(10.0, 5.0, 2.0);
-
-    std::cout << "area pryamoygl: " << myBox.area() << "\n";
-
-    return 0;
-}
-```
-
-<img width="535" height="176" alt="image" src="https://github.com/user-attachments/assets/e95ae22e-6a04-4883-9913-68175e65ac96" />
-
-## сделать на питоне
 
 ### Задание 10 **(2)**
 
@@ -543,7 +564,8 @@ print(f"После смены типа: {obj}")
 print(f"Новая длина:      {obj.length()}")
 ```
 
-<img width="462" height="267" alt="image" src="https://github.com/user-attachments/assets/8a9e2a0b-7744-4409-b1ce-10ea599ccc3e" />
+<img width="490" height="567" alt="image" src="https://github.com/user-attachments/assets/deb159c5-ec73-45fb-91d6-334097ed2ba0" />
+
 
 ## Дополнительные задания
 
