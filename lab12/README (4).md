@@ -145,8 +145,7 @@ int main() {
 Объясните результат.*
 
 ```
-#ifndef BOX_HPP
-#define BOX_HPP
+#include "iostream"
 
 class box {
 private:
@@ -162,13 +161,6 @@ public:
     void adres(const char* name) const;
 
 };
-
-#endif 
-```
-```
-#include "box.hpp"
-#include <iostream>
-
 int box::statc = 0;
 
 box::box(double l, double w, double h)
