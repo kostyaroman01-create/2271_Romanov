@@ -141,6 +141,20 @@ print(*r)
 Результат работы
 1
 
+n = int(input())
+a = [0] + list(map(int, input().split()))
+
+path = []
+cur = 1
+while True:
+    path.append(cur)
+    if a[cur] == 0:
+        break
+    cur = a[cur]
+
+result = path + path[-2::-1]
+print(*result)
+
 ## Задание 5
 Пешки
 На шахматной доске стоят белые и черные пешки. Ваша задача — определить, сколько ходов из текущей позиции по шахматным правилам можно сделать белыми пешками и сколько ходов — черными.
@@ -165,3 +179,31 @@ print(*r)
 ........
 Результат работы
 6 5
+
+board = [input().strip() for _ in range(8)]
+
+white_moves = 0
+black_moves = 0
+
+for r in range(8):
+    for c in range(8):
+        if board[r][c] == 'w':
+            if r - 1 >= 0 and board[r-1][c] == '.':
+                white_moves += 1
+                if r == 6 and board[r-2][c] == '.':
+                    white_moves += 1
+            for dc in (-1, 1):
+                nc = c + dc
+                if 0 <= nc < 8 and r - 1 >= 0 and board[r-1][nc] == 'b':
+                   white_moves += 1
+        elif board[r][c] == 'b':
+            if r + 1 < 8 and board[r+1][c] == '.':
+                black_moves += 1
+                if r == 1 and board[r+2][c] == '.':
+                    black_moves += 1
+            for dc in (-1, 1):
+                nc = c + dc
+                if 0 <= nc < 8 and r + 1 < 8 and board[r+1][nc] == 'w':
+                    black_moves += 1
+
+print(white_moves, black_moves)
