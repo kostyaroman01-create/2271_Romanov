@@ -1,4 +1,4 @@
-# Языки программирования
+<img width="433" height="721" alt="image" src="https://github.com/user-attachments/assets/87af5e0c-3511-44f4-a8a4-aecb28eb8636" /># Языки программирования
 ## Лабораторная работа 13
 
 **Основные задания этой работы требуется выполнить на языке С++.**
@@ -71,10 +71,11 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
-<img width="374" height="314" alt="image" src="https://github.com/user-attachments/assets/28d6d193-d9bb-46e8-83da-ee16af83b3f9" />
+<img width="474" height="373" alt="image" src="https://github.com/user-attachments/assets/2b2eed4d-ee20-43f8-a192-31a8686ef13f" />
 
 * у y вызывается метод у базового класса, потому что в С++ язык компелированный
 * выбор вызываемого метода происхродит по типу указателя
+
 ### Задание 5 **(2)**
 
 *Измените класс* **box** *из предыдущего задания, сделав метод* **volume** *виртуальным.*
@@ -88,12 +89,24 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+<img width="590" height="377" alt="image" src="https://github.com/user-attachments/assets/b38259f1-027d-4c1e-b6ea-613eb83f29df" />
+
+* адреса length, width, height, thickness сдвинулись на 8 байт так как добавился vptr
+* размер обьектов увеличелся на 8
+
+<img width="1713" height="351" alt="Снимок экрана 2026-12-13 164316" src="https://github.com/user-attachments/assets/d33624df-bc94-43d9-8c47-61af55052d26" />
+
+* volume неизменилися потому что его вызывают напремую
+
 ### Задание 6 **(3)**
 
 *Напишите программу, в которой будет создаваться вектор из 8 объектов классов* **box** и **extbox**. 
 *В векторе должны храниться указатели на объекты различных классов. Далее требуется упорядочить коробки
 в векторе по возрастанию их объема.* *После сортировки программа должна выводить размеры коробок.*
 
+<img width="433" height="721" alt="image" src="https://github.com/user-attachments/assets/359e6644-99f5-489f-9f15-816d71a5091d" />
+
+<img width="873" height="697" alt="image" src="https://github.com/user-attachments/assets/ebf325cc-7e72-426e-ae41-f762c1a87e7f" />
 
 ### Задание 7 **(4)**
 
@@ -117,6 +130,8 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+<img width="698" height="723" alt="image" src="https://github.com/user-attachments/assets/cfcef06d-9ce4-4ba0-8043-32cb1a726faf" />
+
 ### Задание 8 **(3)**
 
 *Напишите программу, в которой объявите вектор из указателей типа* **box**. *Создайте несколько объектов разных типов*
@@ -124,6 +139,8 @@ box *y = new extbox(10, 6, 3, 1);
 Напишите программу, которая найдет количество объектов каждого из типов в векторе.*
 
 *В отчет запишите пояснения к работе программы.*
+
+<img width="686" height="266" alt="image" src="https://github.com/user-attachments/assets/62ec5c9b-1a5f-4263-8b06-4131d903544f" />
 
 ## Дополнительные задания
 
