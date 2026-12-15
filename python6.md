@@ -180,31 +180,32 @@ print(' '.join(map(str, s)))
 Результат работы
 6 5
 ```
-board = [input().strip() for _ in range(8)]
+a = [input().strip() for _ in range(8)]
 
-white_moves = 0
-black_moves = 0
+white = 0
+black = 0
 
-for r in range(8):
-    for c in range(8):
-        if board[r][c] == 'w':
-            if r - 1 >= 0 and board[r-1][c] == '.':
-                white_moves += 1
-                if r == 6 and board[r-2][c] == '.':
-                    white_moves += 1
-            for dc in (-1, 1):
-                nc = c + dc
-                if 0 <= nc < 8 and r - 1 >= 0 and board[r-1][nc] == 'b':
-                   white_moves += 1
-        elif board[r][c] == 'b':
-            if r + 1 < 8 and board[r+1][c] == '.':
-                black_moves += 1
-                if r == 1 and board[r+2][c] == '.':
-                    black_moves += 1
-            for dc in (-1, 1):
-                nc = c + dc
-                if 0 <= nc < 8 and r + 1 < 8 and board[r+1][nc] == 'w':
-                    black_moves += 1
+for i in range(8):
+    for j in range(8):
+        if a[i][j] == 'w':
+            if i - 1 >= 0 and a[i-1][j] == '.':
+                white += 1
+                if i == 6 and i - 2 >= 0 and a[i-2][j] == '.':
+                    white += 1
+            for x in (-1, 1):
+                new_strok, new_stolb = i - 1, j + x
+                if 0 <= new_strok < 8 and 0 <= new_stolb < 8 and a[new_strok][new_stolb] == 'b':
+                    white += 1
 
-print(white_moves, black_moves)
+        elif a[i][j] == 'b':
+            if i + 1 < 8 and a[i+1][j] == '.':
+                black += 1
+                if i == 1 and i + 2 < 8 and a[i+2][j] == '.':
+                    black += 1
+            for x in (-1, 1):
+                new_strok, new_stolb = i + 1, j + x
+                if 0 <= new_strok < 8 and 0 <= new_stolb < 8 and a[new_strok][new_stolb] == 'w':
+                    black += 1
+
+print(white, black)
 ```
