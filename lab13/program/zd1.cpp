@@ -1,8 +1,9 @@
-#include <iostream>
 #include "box.hpp"
-int main(){
-    box a(10,8,5);
-    a.print();
-    a.addr();
-    std::cout<<" voleme= "<<a.volume()<<std::endl;
+
+int main() {
+    box b(3.0, 4.0, 5.0);
+    b.print();
+    std::cout << "volume = " << b.volume() << std::endl;
+    b.addr();
+    return 0;
 }
