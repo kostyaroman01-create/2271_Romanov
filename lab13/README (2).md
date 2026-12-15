@@ -571,7 +571,8 @@ int main() {
 }
 ```
 
-<img width="698" height="723" alt="image" src="https://github.com/user-attachments/assets/cfcef06d-9ce4-4ba0-8043-32cb1a726faf" />
+<img width="340" height="568" alt="image" src="https://github.com/user-attachments/assets/5bcd4516-d4a2-432e-9141-bad0e504c8f4" />
+
 
 <img width="1598" height="301" alt="image" src="https://github.com/user-attachments/assets/765df3f8-8ac5-4e48-ba7d-4f0c263a45f5" />
 
