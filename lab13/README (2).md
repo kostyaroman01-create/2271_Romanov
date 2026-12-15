@@ -343,11 +343,10 @@ int main(){
 
 <img width="590" height="377" alt="image" src="https://github.com/user-attachments/assets/b38259f1-027d-4c1e-b6ea-613eb83f29df" />
 
-* адреса length, width, height, thickness сдвинулись на 8 байт так как добавился vptr
-* размер обьектов увеличелся на 8
-
 <img width="1713" height="351" alt="Снимок экрана 2026-12-13 164316" src="https://github.com/user-attachments/assets/d33624df-bc94-43d9-8c47-61af55052d26" />
 
+* адреса length, width, height, thickness сдвинулись на 8 байт так как добавился vptr
+* размер обьектов увеличелся на 8
 * volume неизменилися потому что его вызывают напремую
 
 ### Задание 6 **(3)**
