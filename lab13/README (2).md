@@ -1,4 +1,4 @@
-<img width="433" height="721" alt="image" src="https://github.com/user-attachments/assets/87af5e0c-3511-44f4-a8a4-aecb28eb8636" /># Языки программирования
+# Языки программирования
 ## Лабораторная работа 13
 
 **Основные задания этой работы требуется выполнить на языке С++.**
@@ -21,7 +21,51 @@
 *Добавьте в класс метод* **print** для вывода размеров коробки.
 
 *Проверьте работу методов.*
+```
+#pragma once
+#include <iostream>
+class box {
+protected:
+    double length;
+    double width;
+    double height;
 
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+    }
+
+    double volume(); 
+    void addr();
+    void print();
+};
+
+double box::volume() {
+    return length * width * height;
+}
+
+void box::addr() {
+    std::cout << "&length = " << &length << std::endl;
+    std::cout << "&width = " << &width << std::endl;
+    std::cout << "&height = " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "length = " << length << std::endl;
+    std::cout << "width = " << width << std::endl;
+    std::cout << "height = " << height << std::endl;
+}
+```
+```
+#include <iostream>
+#include "box.hpp"
+int main(){
+    box a(10,8,5);
+    a.print();
+    a.addr();
+    std::cout<<" voleme= "<<a.volume()<<std::endl;
+}
+```
 <img width="340" height="242" alt="image" src="https://github.com/user-attachments/assets/4ea2beb3-9bf9-413d-9548-fca5f608d223" />
 
 * protected означает что поля в классе будут доступны для его наследников
@@ -36,9 +80,92 @@
 использовали методы класса предка.*
 
 *Проверьте работу методов.*
+```
+#pragma once
+#include <iostream>
+class box {
+protected:
+    double length;
+    double width;
+    double height;
 
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+    }
+
+    double volume(); 
+    void addr();
+    void print();
+};
+
+double box::volume() {
+    return length * width * height;
+}
+
+void box::addr() {
+    std::cout << "&length = " << &length << std::endl;
+    std::cout << "&width = " << &width << std::endl;
+    std::cout << "&height = " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "length = " << length << std::endl;
+    std::cout << "width = " << width << std::endl;
+    std::cout << "height = " << height << std::endl;
+}
+
+```
+```
+#pragma once
+#include <iostream>
+#include "box.hpp" 
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double len, double wid, double hei, double thick) :
+        box(len, wid, hei), thickness(thick) {
+    }
+    
+    double volume(); 
+    void addr();
+    void print();
+};
+
+double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+void extbox::addr() {
+    box::addr(); 
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
+```
+#include <iostream>
+#include "extbox.hpp"
+int main(){
+    extbox a(10,8,5,2);
+    std::cout<<"odject size= "<<sizeof(a)<<std::endl;
+    a.print();
+    a.addr();
+    std::cout<<" voleme= "<<a.volume()<<std::endl;
+    std::cout<<" box method "<<std::endl;
+    a.box::print();
+    a.box::addr();
+    std::cout<<a.box::volume()<<std::endl;
+    return 0;
+}
+```
 <img width="390" height="474" alt="image" src="https://github.com/user-attachments/assets/99b6b02b-61d4-41cf-ab04-b283b8d8c91b" />
-
 
 * имя супер класса указана после двоиточия
 * добавлено навое поле это толщина
@@ -47,7 +174,6 @@
 * в методах addr и print используются методы базовых классов
 * у наследника сохранились поля и методы базового класса и их можно использовать
 * новое поле дабавилось после сущетвующих
-* 
 ### Задание 3 **(2)**
 
 *Создайте по два объекта классов* **box** и **extbox** *на стеке и в куче. Выведите адреса 
@@ -55,6 +181,28 @@
 *Найдите размер объектов. Нарисуйте расположение полей объектов в памяти.*
 
 *В отчет запишите выводы.*
+```
+#include <iostream>
+#include "extbox.hpp"
+int main(){
+    box a(10,8,5);
+    extbox b(10,8,5,2);
+    box *x=new box(10,8,5);
+    extbox *y=new extbox(10,8,5,2);
+    std::cout<<"&a= "<<&a<<std::endl;
+    a.addr();
+    std::cout<<"&b= "<<&b<<std::endl; 
+    b.addr();
+    std::cout<<"&x= "<< x <<std::endl;
+    x->addr();
+    std::cout<<"&y= "<< y <<std::endl;
+    y->addr();
+    delete x;
+    delete y;
+    return 0;
+}
+```
+
 <img width="376" height="446" alt="image" src="https://github.com/user-attachments/assets/83bf3a56-c288-4f47-9101-8527e663f3a8" />
 
 <img width="994" height="168" alt="image" src="https://github.com/user-attachments/assets/cd2cd2a8-e8cb-4d60-9596-d878415e0585" />
@@ -70,6 +218,25 @@ box *y = new extbox(10, 6, 3, 1);
 *Как компилятор определяет из какого класса следует вызвать метод?*
 
 *В отчет запишите выводы.*
+
+```
+#include <iostream>
+#include "extbox.hpp"
+int main(){
+    box *x=new box(10,8,5);
+    extbox *y=new extbox(10,8,5,2);
+    std::cout<<"&x= "<< x <<std::endl;
+    x->addr();
+    std::cout<<"&y= "<< y <<std::endl;
+    y->addr();
+    std::cout<<"x->volume= "<< x->volume() <<std::endl;
+    std::cout<<"y->volume= "<< y->volume() <<std::endl;
+    delete x;
+    delete y;
+    return 0;
+}
+
+```
 
 <img width="474" height="373" alt="image" src="https://github.com/user-attachments/assets/2b2eed4d-ee20-43f8-a192-31a8686ef13f" />
 
@@ -88,6 +255,91 @@ box *y = new extbox(10, 6, 3, 1);
 * *Проверьте изменился ли вызываемый метод* **volume**.
 
 *В отчет запишите выводы.*
+```
+#pragma once
+#include <iostream>
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+    }
+
+    virtual double volume(); 
+    void addr();
+    void print();
+};
+
+double box::volume() {
+    return length * width * height;
+}
+
+void box::addr() {
+    std::cout << "&length = " << &length << std::endl;
+    std::cout << "&width = " << &width << std::endl;
+    std::cout << "&height = " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "length = " << length << std::endl;
+    std::cout << "width = " << width << std::endl;
+    std::cout << "height = " << height << std::endl;
+}
+```
+```
+#pragma once
+#include <iostream>
+#include "box.hpp" 
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double len, double wid, double hei, double thick) :
+        box(len, wid, hei), thickness(thick) {
+    }
+    
+    double volume(); 
+    void addr();
+    void print();
+};
+
+double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+void extbox::addr() {
+    box::addr(); 
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
+```
+#include <iostream>
+#include "extbox.hpp"
+int main(){
+    box *x=new box(10,8,5);
+    extbox *y=new extbox(10,8,5,2);
+    std::cout<<"&x= "<< x <<std::endl;
+    x->addr();
+    std::cout<<"&y= "<< y <<std::endl;
+    y->addr();
+    std::cout<<"x->volume= "<< x->volume() <<std::endl;
+    std::cout<<"y->volume= "<< y->volume() <<std::endl;
+    delete x;
+    delete y;
+    return 0;
+}
+```
 
 <img width="590" height="377" alt="image" src="https://github.com/user-attachments/assets/b38259f1-027d-4c1e-b6ea-613eb83f29df" />
 
@@ -103,6 +355,49 @@ box *y = new extbox(10, 6, 3, 1);
 *Напишите программу, в которой будет создаваться вектор из 8 объектов классов* **box** и **extbox**. 
 *В векторе должны храниться указатели на объекты различных классов. Далее требуется упорядочить коробки
 в векторе по возрастанию их объема.* *После сортировки программа должна выводить размеры коробок.*
+```
+#include <iostream>
+#include <vector>
+#include <algorithm> 
+#include "box.hpp"
+#include "extbox.hpp"
+
+int main() {
+    std::vector<box*> boxes;
+
+    boxes.push_back(new box(10, 8, 5));       
+    boxes.push_back(new extbox(10, 8, 5, 2)); 
+    boxes.push_back(new box(2, 2, 2));        
+    boxes.push_back(new extbox(20, 20, 20, 5));
+    boxes.push_back(new box(5, 5, 5));        
+    boxes.push_back(new extbox(10, 10, 10, 1)); 
+    boxes.push_back(new box(3, 4, 5));        
+    boxes.push_back(new extbox(15, 10, 5, 2.5)); 
+
+    std::sort(boxes.begin(), boxes.end(), [](box* a, box* b) {
+        return a->volume() < b->volume();
+    });
+
+    std::cout << "box sort: \n";
+    for (int i = 0; i < boxes.size(); ++i) {
+        std::cout << "box: " << i + 1 << " \n";
+        std::cout << "volume: " << boxes[i]->volume() << "\n";
+        
+        if (extbox* j = dynamic_cast<extbox*>(boxes[i])) {
+            j->print(); 
+        } else {
+            boxes[i]->print();
+        }
+        std::cout << "\n";
+    }
+
+    for (box* i : boxes) {
+        delete i;
+    }
+
+    return 0;
+}
+```
 
 <img width="433" height="721" alt="image" src="https://github.com/user-attachments/assets/359e6644-99f5-489f-9f15-816d71a5091d" />
 
@@ -130,8 +425,164 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+```
+#pragma once
+#include <iostream>
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+    }
+
+    virtual double volume(); 
+    void addr();
+    void print();
+};
+
+double box::volume() {
+    return length * width * height;
+}
+
+void box::addr() {
+    std::cout << "&length = " << &length << std::endl;
+    std::cout << "&width = " << &width << std::endl;
+    std::cout << "&height = " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "length = " << length << std::endl;
+    std::cout << "width = " << width << std::endl;
+    std::cout << "height = " << height << std::endl;
+}
+
+```
+```
+#pragma once
+#include <iostream>
+#include "box.hpp" 
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double len, double wid, double hei, double thick) :
+        box(len, wid, hei), thickness(thick) {
+    }
+    
+    double volume(); 
+    void addr();
+    void print();
+};
+
+double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+void extbox::addr() {
+    box::addr(); 
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
+```
+#pragma once
+#include <iostream>
+
+class contents {
+protected:
+    double price;
+    bool fragility;
+
+public:
+    contents(double p, bool f) : price(p), fragility(f) {}
+
+    virtual double delivery_price() {
+        double с = 100.0; 
+        if (fragility) с += 50.0;
+        return с;
+    }
+
+    void addr() {
+        std::cout << "&price = " << &price << std::endl;
+        std::cout << "&fragility = " << &fragility << std::endl;
+    }
+};
+```
+```
+#pragma once
+#include <iostream>
+#include "extbox.hpp"
+#include "contents.hpp"
+
+class package : public extbox, public contents {
+public:
+    package(double len, double wid, double hei, double thick, double p, bool f)
+        : extbox(len, wid, hei, thick), contents(p, f) {}
+
+    double delivery_price() {
+        return contents::delivery_price() + (this->volume() * 0.5);
+    }
+
+    void addr(){ 
+        std::cout << "adress package:" << std::endl;
+        extbox::addr();    
+        contents::addr();  
+    }
+};
+```
+```
+#include <iostream>
+#include "box.hpp"
+#include "extbox.hpp"
+#include "contents.hpp"
+#include "package.hpp"
+
+int main() {
+    package pk_stake(10, 8, 5, 1, 1000, true);
+    pk_stake.addr();
+    std::cout << "razmer object package: " << sizeof(package) << " \n" << std::endl;
+
+    package *pk_heap = new package(10, 8, 5, 1, 1000, true);
+    pk_heap->addr();
+    std::cout << "razmer object heap: " << sizeof(*pk_heap) << "\n" << std::endl;
+
+    box *box_p = pk_heap;
+    extbox *extbox_p = pk_heap;
+    contents *conten_p = pk_heap;
+
+    std::cout << "box* = " << box_p << std::endl;
+    std::cout << "extbox* = " << extbox_p << std::endl;
+    std::cout << "contents* = " << conten_p << std::endl;
+    std::cout << "package* = " << pk_heap << std::endl;
+
+    std::cout << "\nstoumost dost: " << conten_p->delivery_price() << std::endl;
+
+    delete pk_heap;
+    return 0;
+}
+```
+
 <img width="698" height="723" alt="image" src="https://github.com/user-attachments/assets/cfcef06d-9ce4-4ba0-8043-32cb1a726faf" />
 
+<img width="1598" height="301" alt="image" src="https://github.com/user-attachments/assets/765df3f8-8ac5-4e48-ba7d-4f0c263a45f5" />
+
+
+* У двух различных суперклассов могут быть поля с одинаковыми
+именами.
+* Каждый класс определяет некоторое пространство имен, таким
+образом, поля каждого класса определены в своем пространстве имен.
+* Для доступа к полю с указанием его пространства имен следует
+использовать оператор разрешения области видимости «::».
 ### Задание 8 **(3)**
 
 *Напишите программу, в которой объявите вектор из указателей типа* **box**. *Создайте несколько объектов разных типов*
@@ -140,7 +591,56 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите пояснения к работе программы.*
 
-<img width="686" height="266" alt="image" src="https://github.com/user-attachments/assets/62ec5c9b-1a5f-4263-8b06-4131d903544f" />
+```
+#include <iostream>
+#include <vector>
+#include "box.hpp"
+#include "extbox.hpp"
+#include "contents.hpp"
+#include "package.hpp"
+
+int main() {
+    std::vector<box*> boxes;
+
+    boxes.push_back(new box(1, 1, 1));
+    boxes.push_back(new extbox(2, 2, 2, 0.5));
+    boxes.push_back(new package(3, 3, 3, 0.5, 100, true));
+    boxes.push_back(new box(4, 4, 4));
+    boxes.push_back(new extbox(5, 5, 5, 0.5));
+    boxes.push_back(new package(6, 6, 6, 0.5, 200, false));
+    boxes.push_back(new box(7, 7, 7));
+
+    int count_box = 0;
+    int count_extbox = 0;
+    int count_package = 0;
+
+    for (box* b : boxes) {
+        if (dynamic_cast<package*>(b)) {
+            count_package++;
+        } 
+        else if (dynamic_cast<extbox*>(b)) {
+            count_extbox++;
+        } 
+        else {
+            count_box++;
+        }
+    }
+
+    std::cout << "koluch object vector:" << std::endl;
+    std::cout << "box:     " << count_box << std::endl;
+    std::cout << "extbox:  " << count_extbox << std::endl;
+    std::cout << "package: " << count_package << std::endl;
+
+    for (box* b : boxes) {
+        delete b;
+    }
+
+    return 0;
+}
+```
+
+<img width="356" height="149" alt="image" src="https://github.com/user-attachments/assets/963ce677-3f80-46c1-b7bb-bcc63a4b2e0e" />
+
 
 ## Дополнительные задания
 
