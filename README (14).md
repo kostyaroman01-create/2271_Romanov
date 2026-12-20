@@ -1,4 +1,4 @@
-# Языки программирования
+<img width="717" height="641" alt="image" src="https://github.com/user-attachments/assets/ae398677-fd0f-4b0c-865f-eac1412aa366" /># Языки программирования
 ## Лабораторная работа 14
 
 
@@ -44,8 +44,22 @@ int main () {
     return 0;
 }
 ```
-
-
+* ошибка в std::cout << std::get<i>(t); с индексом i - индекс должен быть константой
+```
+candidate 1: 'template<unsigned int _Int, class _Tp1, class _Tp2> constexpr typename std::tuple_element<_Int, std::pair<_Tp1, _Tp2> >::type& std::get(pair<_Tp1, _Tp2>&)'
+```
+```
+#include <iostream>
+#include <tuple>
+int main() {
+    std::tuple<int, int, double, double> t = {1, 2, 3.5, 4.5};
+    std::cout << std::get<0>(t);
+    std::cout << std::get<1>(t);
+    std::cout << std::get<2>(t);
+    std::cout << std::get<3>(t);
+    return 0;
+}
+```
 ### Задание 4 **(2)**
 
 *В примере приведены четыре различных объявления вектора.*
@@ -58,7 +72,7 @@ std::vector v(100);
 std::vector <int> v(100, 0);
 std::vector v(100, 0);
 ```
-
+* в строчке 1 и 3 типы указаны явно, а  в строчке 2 и 4 у них неуказаны типы поэтому компилятор дополнительно указывает параметр T 
 
 ### Задание 5 **(3)**
 
@@ -91,7 +105,50 @@ int main () {
     return 0;
 }
 ```
+```
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <tuple>
+#include <vector>
 
+using Car = std::tuple<std::string, int, int, int>; // марка, год, пробег, цена
+
+int main() {
+    std::ifstream in("input.txt");
+    std::ofstream out("output.txt");
+
+    int n;
+    in >> n;
+
+    std::vector<Car> cars;
+    cars.reserve(n);
+
+    for (int i = 0; i < n; ++i) {
+        std::string brand;
+        int year, mileage, price;
+        in >> brand >> year >> mileage >> price;
+        cars.emplace_back(brand, year, mileage, price);
+    }
+
+    // Сортировка по возрастанию цены (цена — элемент с индексом 3)
+    std::sort(cars.begin(), cars.end(),
+              [](const Car& a, const Car& b) {
+                  return std::get<3>(a) < std::get<3>(b);
+              });
+
+    out << n << '\n';
+    for (const Car& c : cars) {
+        out << std::get<0>(c) << '\n'
+            << std::get<1>(c) << ' '
+            << std::get<2>(c) << ' '
+            << std::get<3>(c) << '\n';
+    }
+
+    return 0;
+}
+```
 ### Задание 6 **(3)**
 
 *Напишите шаблонную функцию*
@@ -161,6 +218,81 @@ constexpr inline T ipow (int N, T x){
         return ipow (N/2 , x*x) * x;
 }
 ```
+1. 1
+* нет для вводных данных нет
+  
+2. 2
+* if constexpr отбрасывает ненужные ветви на этапе компиляции и остается только одна ветвь
+* __attribute__((always_inline)) заставляет компилятор встроить функцию в место вызова
+* не остаётся рекурсии и вообще вызовов ipow
+
+* N — обычный аргумент int, его значение может быть любым, известным только в рантайме
+* Рекурсия происходит при выполнении программы: каждый вызов ipow(N/2, x*x) — реальный вызов функции
+* if (N == 1) — обычное ветвление времени выполнения
+* constexpr позволяет использовать функцию и в константных выражениях, если аргументы известны на этапе компиляции, но в общем случае она работает в рантайме
+* Глубина рекурсии — O(log N), каждый уровень — вызов функции
+3. 3
+* Работает с N, неизвестным на этапе компиляции. Можно передать N, прочитанный из файла, введённый пользователем, вычисленный в рантайме. Первая так не может — N обязан быть константой компиляции.
+* Не раздувает код. При больших N первая порождает глубокую цепочку инстанцирований и большой развёрнутый код; вторая — один компактный рекурсивный вызов (глубина O(log N)).
+* Быстрее компилируется при больших N — не нужно инстанцировать O(log N) шаблонов.
+* Гибкость: N — обычный параметр, его можно менять в цикле, передавать в другие функции и т.д.
+* Портативность: не требует __attribute__((always_inline)) (GCC-специфичный атрибут) и if constexpr (C++17); достаточно C++11 (constexpr + inline).
+
+4. 4
+* Максимальная производительность в рантайме: вся степень вычисляется на этапе компиляции в виде развёрнутого выражения без вызовов функций и без рекурсии. Для константных x и N результат может быть свёрнут в одну константу.
+* N гарантированно константа — компилятор полностью контролирует вычисление, нет накладных расходов на рекурсивные вызовы.
+* if constexpr отбрасывает лишние ветви на этапе компиляции — в коде остаётся только нужная ветвь (в отличие от обычного if, где обе ветви компилируются, хотя вторая не исполняется).
+* Полезно для метапрограммирования: можно использовать как constexpr-вычисление в шаблонных контекстах, например std::array<T, ipow<2>(n)> (если n константа).
+* always_inline гарантирует отсутствие вызова (для GCC) — нет даже намёка на стековый кадр.
+
+5. 5
+* Да, обе рекурсивны по своей записи — каждая вызывает саму себя.
+* Первая — рекурсивный шаблон (template recursion): рекурсия происходит на этапе компиляции, при инстанцировании шаблонов. В исполняемом коде рекурсии нет — она полностью развёрнута компилятором. Формально это «рекурсия времени компиляции».
+* Вторая — обычная рекурсивная функция: рекурсия происходит во время выполнения (если компилятор не развернёт её сам; inline — только рекомендация). Глубина рекурсии O(log N).
+
+<img width="472" height="271" alt="image" src="https://github.com/user-attachments/assets/26f270c8-5f3e-40a9-99ba-ae5ccd5bf8f0" />
+
+```
+#include <iostream>
+#include <string>
+
+template <typename T, int N>
+constexpr __attribute__((always_inline)) T ipow(T x) {
+    if constexpr (N == 1)
+        return x;
+    else if constexpr (N % 2 == 0)
+        return ipow<T, N / 2>(x * x);
+    else
+        return ipow<T, N / 2>(x * x) * x;
+}
+
+template <typename T>
+constexpr inline T ipow(int N, T x) {
+    if (N == 1)
+        return x;
+    else if (N % 2 == 0)
+        return ipow(N / 2, x * x);
+    else
+        return ipow(N / 2, x * x) * x;
+}
+
+int main() {
+    std::cout << "ipow<2, 10>(3)   = " << ipow<int, 10>(3) << '\n';  
+    std::cout << "ipow<3, 5>(2.0)  = " << ipow<double, 5>(2.0) << '\n'; 
+
+    int n = 7;
+    int base = 2;
+    std::cout << "ipow(n, base)    = " << ipow(n, base) << '\n';      
+
+    constexpr int c = ipow(4, 3);   // 81, вычислено на этапе компиляции
+    std::cout << "ipow(4, 3)       = " << c << '\n';
+
+    constexpr int d = ipow<int, 3>(5); // 125
+    std::cout << "ipow<int,3>(5)   = " << d << '\n';
+
+    return 0;
+}
+```
 ### Задание 8 **(3)**
 
 *Запишите шаблонный класс* **numerator** *с одним шаблонным
@@ -192,6 +324,55 @@ int numerator<T>::count = 0;
 шаблонными параметрами. Проверьте, как работает нумерация. В
 частности, является ли нумерация объектов с разными типами сквозной. Объясните результаты.*
 
+<img width="717" height="641" alt="Снимок экрана 2026-12-20 172924" src="https://github.com/user-attachments/assets/626af78e-dc3b-4c07-9917-658921bf47bb" />
+
+```
+#include <iostream>
+#include <vector>
+#include <string>	
+
+template <typename T>
+class numerator {
+private:
+    int id;    
+    T value;     
+
+public:
+    static int count; 
+
+    numerator(const T& v) : id(count++), value(v) {}
+
+    int getid() const { return id; }
+    T getval() const { return value; }
+};
+
+template <typename T>
+int numerator<T>::count = 0;
+
+int main() {
+    numerator x = 10, y = 20;
+    std::cout << "x " << x.getid() << " " << x.getval() << std::endl;
+    std::cout << "y " << y.getid() << " " << y.getval() << std::endl;
+
+    std::vector<numerator<int>> v = {5, 4, 3, 2, 1};
+    for (const auto& e : v)
+        std::cout << "v: id=" << e.getid() << " val=" << e.getval() << std::endl;
+
+    numerator<double> d = 3.14;
+    numerator<std::string> s = std::string("hello");
+    numerator<char> c = 'A';
+
+    std::cout << "double:   id=" << d.getid() << " val=" << d.getval() << std::endl;
+    std::cout << "string:   id=" << s.getid() << " val=" << s.getval() << std::endl;
+    std::cout << "char:     id=" << c.getid() << " val=" << c.getval() << std::endl;
+
+    numerator<int> z = 99;
+    std::cout << "int z:    id=" << z.getid() << " val=" << z.getval() << std::endl;
+
+    return 0;
+}
+```
+* Нумерация НЕ является сквозной для разных типов T.
 
 ## Дополнительные задания
 
