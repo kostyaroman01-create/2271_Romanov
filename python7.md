@@ -132,6 +132,12 @@ for j in mo:
 Результат работы
 15
 ```
+n = int(input())
+v = list(map(int, input().split()))
+
+f = min(v)
+k = v.index(f)
+print(sum(x - f for x in v[:k]))
 
 ```
 ## Задание 5
@@ -155,5 +161,39 @@ for j in mo:
 1
 2
 ```
+def two(n, m):
+    if n > m:
+        n, m = m, n
 
+    t = n * m
+    t1 = (t - 1) // 2
+    t2 = (t + 1) // 2
+
+    start = min((t1 + m - 1) // m, (t + m - 1) // m)
+
+    for x in range(start, n + 1):
+        if t1 % x == 0 and t1 // x <= m:
+            return True
+        if t2 % x == 0 and t2 // x <= m:
+            return True
+
+    return False
+
+
+def solve(n, m):
+    if n % 2 == 0 or m % 2 == 0 or n == 1 or m == 1:
+        return 1
+    if two(n, m):
+        return 2
+    return 3
+
+
+s = int(input())
+result = []
+
+for i in range(s):
+    n, m = map(int, input().split())
+    result.append(str(solve(n, m)))
+
+print("\n".join(result))
 ```
