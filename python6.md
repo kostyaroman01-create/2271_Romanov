@@ -193,8 +193,8 @@ for i in range(8):
                 if i == 6 and i - 2 >= 0 and a[i-2][j] == '.':
                     white += 1
             for x in (-1, 1):
-                new_strok, new_stolb = i - 1, j + x
-                if 0 <= new_strok < 8 and 0 <= new_stolb < 8 and a[new_strok][new_stolb] == 'b':
+                strok, stolb = i - 1, j + x
+                if 0 <= strok < 8 and 0 <= stolb < 8 and a[strok][stolb] == 'b':
                     white += 1
 
         elif a[i][j] == 'b':
@@ -203,8 +203,8 @@ for i in range(8):
                 if i == 1 and i + 2 < 8 and a[i+2][j] == '.':
                     black += 1
             for x in (-1, 1):
-                new_strok, new_stolb = i + 1, j + x
-                if 0 <= new_strok < 8 and 0 <= new_stolb < 8 and a[new_strok][new_stolb] == 'w':
+                strok, stolb = i + 1, j + x
+                if 0 <= strok < 8 and 0 <= stolb < 8 and a[strok][stolb] == 'w':
                     black += 1
 
 print(white, black)
