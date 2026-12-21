@@ -34,7 +34,7 @@ c = 0
 for i in t:
     if i > 0:
         mx += 1
-        c = max(mx, c)   # обновляем сразу
+        c = max(mx, c)
     else:
         mx = 0
 
