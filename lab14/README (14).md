@@ -131,7 +131,6 @@ int main() {
         cars.emplace_back(brand, year, mileage, price);
     }
 
-    // Сортировка по возрастанию цены (цена — элемент с индексом 3)
     std::sort(cars.begin(), cars.end(),
               [](const Car& a, const Car& b) {
                   return std::get<3>(a) < std::get<3>(b);
