@@ -69,7 +69,7 @@ Masha
 -1
 ```
 n = int(input())
-a = [input().strip() for _ in range(n)]
+a = [input().strip() for x in range(n)]
 
 result = []
 for i in range(1, n - 1):
@@ -180,7 +180,7 @@ print(' '.join(map(str, s)))
 Результат работы
 6 5
 ```
-a = [input().strip() for _ in range(8)]
+a = [input().strip() for y in range(8)]
 
 white = 0
 black = 0
