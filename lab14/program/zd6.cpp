@@ -7,10 +7,10 @@ auto range(const T &container){
      auto emin=*container.begin();
      auto emax=*container.begin();
      for(auto x:container){
-         if(x<emin)
-           emin=x;
-         if(x<emax)
-           emax=x;
+         if(x < emin)
+           emin =x ;
+         if(x > emax)
+           emax =x;
      }
      return emax-emin;
 }
