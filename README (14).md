@@ -1,4 +1,4 @@
-<img width="563" height="310" alt="image" src="https://github.com/user-attachments/assets/92b94bfe-421b-4874-a005-43e5da6f4911" /><img width="443" height="192" alt="image" src="https://github.com/user-attachments/assets/84b073cf-e3db-45c0-8147-c8573273d8f0" /># Языки программирования
+# Языки программирования
 ## Лабораторная работа 14
 
 
